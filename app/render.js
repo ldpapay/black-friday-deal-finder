@@ -2,7 +2,7 @@
 // header stats. No filtering lives here — see filters.js.
 
 import { CHECKED_LABEL } from "./deals.js";
-import { discountPct, formatPrice, saveAmount } from "./filters.js";
+import { discountPct, formatPrice, maxDiscount, saveAmount, totalSaving } from "./filters.js";
 
 const VERDICT_LABEL = {
   "new-low": "NEW LOW",
@@ -53,6 +53,21 @@ export function renderStats(container, deals, allDeals) {
     '<span><strong>' + deals.length + '</strong> of ' + allDeals.length + ' deals</span>' +
     '<span>Best discount in view: <strong>-' + best + '%</strong></span>' +
     '<span>Checked ' + CHECKED_LABEL + '</span>';
+}
+
+export function renderBigNumbers(container, deals) {
+  const total = totalSaving(deals);
+  const best = maxDiscount(deals);
+  const newLows = deals.filter((deal) => deal.verdict === "new-low").length;
+  const stores = new Set(deals.map((deal) => deal.store)).size;
+  const biggestSave = Math.max(...deals.map(saveAmount));
+  container.innerHTML =
+    '<div class="big"><span class="big-num">' + deals.length + '</span><span class="big-label">checked deals</span></div>' +
+    '<div class="big"><span class="big-num">$' + Math.round(total).toLocaleString("en-US") + '</span><span class="big-label">total savings</span></div>' +
+    '<div class="big"><span class="big-num">-' + best + '%</span><span class="big-label">biggest discount</span></div>' +
+    '<div class="big"><span class="big-num">' + newLows + '</span><span class="big-label">new all-time lows</span></div>' +
+    '<div class="big"><span class="big-num">$' + Math.round(biggestSave).toLocaleString("en-US") + '</span><span class="big-label">biggest single saving</span></div>' +
+    '<div class="big"><span class="big-num">' + stores + '</span><span class="big-label">stores</span></div>';
 }
 
 export function spotlightCard(deal) {

@@ -3,7 +3,7 @@
 
 import { CATEGORIES, CHECKED_LABEL, DEALS, STORES } from "./deals.js";
 import { bestDeal, filterDeals, sortDeals } from "./filters.js";
-import { renderDeals, renderStats, spotlightCard } from "./render.js";
+import { renderBigNumbers, renderDeals, renderStats, spotlightCard } from "./render.js";
 
 const state = { query: "", category: "All", store: "All", minDiscount: 0, sort: "discount" };
 
@@ -86,6 +86,7 @@ function readSharedLink() {
 
 function init() {
   document.getElementById("spotlight").innerHTML = spotlightCard(bestDeal(DEALS));
+  renderBigNumbers(document.getElementById("bignumbers"), DEALS);
   document.getElementById("checked-note").textContent =
     "All prices checked " + CHECKED_LABEL + ". Prices can change — confirm at the store before you buy.";
   buildCategoryButtons();
